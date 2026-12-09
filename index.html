@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulasi Kecukupan Akreditasi Prodi Bioteknologi — LAMSAMA IAPS 3.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0A5E3D;--g2:#e7f1ec;--au:#BB8F32;--au2:#f7f0df;--ink:#1c2b24;--mut:#5c6b64;--ln:#dfe6e2;--bad:#b3261e;--bad2:#fbe9e7;--warn:#8a6414;--ok:#0A5E3D}
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,system-ui,sans-serif;color:var(--ink);background:#fff;font-size:14px;line-height:1.5}
+header{border-bottom:4px solid var(--au);padding:22px 20px 16px;max-width:1180px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:22px;color:var(--g)}
+header p{margin:0;color:var(--mut);font-size:13px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px}
+@media(max-width:960px){.wrap{grid-template-columns:1fr}}
+.disc{grid-column:1/-1;background:var(--au2);border-left:4px solid var(--au);padding:10px 14px;margin-top:16px;font-size:12.5px}
+.panel{border:1px solid var(--ln);border-radius:10px;padding:14px 16px;margin-top:16px;background:#fff}
+.panel h3{margin:0 0 8px;font-size:14px;color:var(--g)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:0;border:1px solid var(--g);border-radius:8px;overflow:hidden}
+.tabs button{border:0;background:#fff;color:var(--g);padding:8px 14px;font:600 13px Montserrat;cursor:pointer}
+.tabs button.on{background:var(--g);color:#fff}
+select,input[type=number]{font:13px Montserrat;padding:5px 8px;border:1px solid #c5d0ca;border-radius:6px;background:#fff}
+input[type=number]{width:90px}
+label.sm{font-size:12px;color:var(--mut)}
+.side{position:sticky;top:12px;align-self:start;margin-top:16px}
+@media(max-width:960px){.side{position:static}}
+.res{border:2px solid var(--g);border-radius:12px;padding:16px;background:#fff}
+.res .st{font-size:17px;font-weight:700;margin:6px 0}
+.res.fail{border-color:var(--bad)}.res.fail .st{color:var(--bad)}
+.res.part{border-color:var(--au)}.res.part .st{color:var(--warn)}
+.res.okk .st{color:var(--ok)}
+.res small{color:var(--mut)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:#eef2f0;margin:4px 0}
+.bar i{display:block;height:100%}
+.c-BS{background:#0A5E3D}.c-B{background:#4f9a77}.c-C{background:#BB8F32}.c-K{background:#b3261e}.c-E{background:#d4dbd7}.c-N{background:#9aa7a0}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--mut);margin:6px 0}
+.leg span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--c)}
+.krow{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;font-size:12px;margin:4px 0}
+table.sc{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.sc td,table.sc th{border-bottom:1px solid var(--ln);padding:5px 4px;text-align:left;vertical-align:top}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.p-ok{background:var(--g2);color:var(--g)}.p-no{background:var(--bad2);color:var(--bad)}.p-pt{background:var(--au2);color:var(--warn)}
+details.k{border:1px solid var(--ln);border-radius:10px;margin-top:14px;background:#fff}
+details.k>summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--g);list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.k>summary::-webkit-details-marker{display:none}
+details.k[open]>summary{border-bottom:1px solid var(--ln)}
+.card{padding:12px 14px;border-bottom:1px solid var(--ln)}
+.card:last-child{border-bottom:0}
+.ch{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.ch h4{margin:0;font-size:13.5px;flex:1;min-width:200px}
+.tag{font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:var(--g2);color:var(--g)}
+.star{color:var(--au);font-weight:700}
+.badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:10px;color:#fff;white-space:nowrap}
+.cb{margin-top:8px;display:grid;gap:5px}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:12.5px}
+.ck input{margin-top:3px;accent-color:var(--g)}
+.lv{font-size:10px;font-weight:700;color:var(--warn);background:var(--au2);padding:0 5px;border-radius:3px;margin-right:4px;white-space:nowrap}
+.nf{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+.nf .th{font-size:11px;color:var(--mut)}
+.nd{font-size:12px;color:var(--mut);margin-top:6px}
+.gap{font-size:12px;margin:4px 0;padding:6px 8px;background:#fafbfa;border-left:3px solid var(--au);border-radius:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{font:600 12px Montserrat;padding:7px 12px;border-radius:6px;border:1px solid var(--g);background:#fff;color:var(--g);cursor:pointer}
+.btn.pr{background:var(--g);color:#fff}
+.meth{font-size:12.5px;color:#2d3a33}
+.meth li{margin:4px 0}
+footer{grid-column:1/-1;font-size:11.5px;color:var(--mut);border-top:1px solid var(--ln);padding-top:12px;margin-top:20px}
+@media print{.side{position:static}.btns,.tabs,details.k:not([open])>*:not(summary){display:none}details.k{break-inside:avoid}body{font-size:11px}.wrap{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Simulasi Kecukupan Akreditasi — Prodi Bioteknologi</h1>
+  <p>Instrumen LAMSAMA IAPS 3.1 (Februari 2026), program Sarjana · FST/Prodi Bioteknologi UIN Siber Syekh Nurjati Cirebon</p>
+</header>
+<div class="wrap">
+  <div class="disc"><b>Bukan penilaian resmi LAMSAMA.</b> Alat ini hanya memberi <i>indikasi kesiapan</i> untuk bahan diskusi tim mutu. Aturan resmi penggabungan nilai butir menjadi status prodi, serta tingkat minimum per butir, tidak tertulis eksplisit pada dokumen yang tersedia; karena itu ambang di bawah dibuat dapat diubah dan hasilnya ditampilkan di bawah beberapa asumsi. Isian Anda tersimpan di peramban ini saja.</div>
+
+  <main>
+    <section class="panel">
+      <h3>1. Pengaturan</h3>
+      <div class="row">
+        <div class="tabs" id="tabs">
+          <button data-m="T" class="on">Pintu 1 · Terakreditasi (24 butir)</button>
+          <button data-m="U">Pintu 2 · Unggul (35 butir + ★)</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <label class="sm">Ambang minimum per butir, Pintu 1<br>
+          <select id="minT"><option value="C">Cukup</option><option value="B" selected>Baik</option></select></label>
+        <label class="sm">Ambang minimum per butir, Pintu 2<br>
+          <select id="minU"><option value="B">Baik</option><option value="BS" selected>Baik Sekali</option></select></label>
+        <label class="sm">Rumpun ilmu (rasio laboran)<br>
+          <select id="rumpun"><option value="alam" selected>Sains alam</option><option value="formal">Ilmu formal</option></select></label>
+      </div>
+      <p class="nd" id="modeNote"></p>
+    </section>
+
+    <section class="panel" style="margin-top:16px">
+      <h3>2. Isi kondisi prodi per butir</h3>
+      <p class="nd" style="margin:0">Centang bukti yang <b>benar-benar ada dan bisa ditunjukkan</b> pada asesor; isi angka bila diminta. Butir yang butuh data lulusan atau data yang belum mungkin ada pada prodi baru boleh ditandai “belum ada data”.</p>
+    </section>
+    <div id="kriteria"></div>
+
+    <section class="panel">
+      <h3>Catatan metodologi dan batasan</h3>
+      <ul class="meth">
+        <li><b>Nilai butir</b> (Baik Sekali, Baik, Cukup, Kurang) mengikuti Matriks Penilaian S1 IAPS 3.1. Sebuah butir mendapat tingkat tertinggi yang <i>seluruh</i> syaratnya terpenuhi. Batas angka tepat (mis. 70% atau 80%) dianggap memenuhi tingkat atasnya, mengikuti Tabel 1 PerBAN-PT 34/2025.</li>
+        <li><b>Ambang minimum</b> per butir adalah asumsi yang dapat Anda ubah. Naskah Akademik hanya menyebut “syarat minimal pada butir” tanpa menamai tingkatnya.</li>
+        <li><b>★ syarat perlu Unggul</b> memakai 17 indikator Sarjana pada Tabel 1 PerBAN-PT 34/2025 (Pasal 1 ayat 2) sebagai tafsiran kerja. Daftar item resmi belum ditemukan di berkas yang ada dan perlu dikonfirmasi ke LAMSAMA.</li>
+        <li><b>Angka berbeda antarsumber</b>: sertifikat pendidik (>80% di Matriks, >90% di Tabel 2a); dana penelitian (≥20 juta vs 10 sampai <20 juta); dana PkM (≥10 juta vs 3 sampai <5 juta); publikasi DTPS (≥100% vs 75 sampai <100%); HKI Baik dan Cukup sama-sama minimal 2 komponen. Simulator memakai angka Matriks.</li>
+        <li>Jendela data: Pintu 1 memakai 2 tahun terakhir, Pintu 2 memakai 3 tahun. Penilaian butir kualitatif oleh asesor tetap bersifat profesional dan tidak bisa digantikan centang.</li>
+        <li>Belum dibaca untuk simulator ini: batang tubuh PerBAN-PT 34/2025, Panduan Penilaian LAMSAMA, dan penanganan data kurang dari 2 tahun pada Panduan LED Terakreditasi.</li>
+      </ul>
+      <div class="btns">
+        <button class="btn pr" onclick="window.print()">Cetak / simpan PDF</button>
+        <button class="btn" id="reset">Reset semua isian</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="side">
+    <div class="res" id="res"></div>
+    <div class="panel" style="margin-top:12px"><h3>Skenario ambang</h3><div id="scen"></div></div>
+    <div class="panel"><h3>Profil per kriteria</h3><div id="prof"></div></div>
+    <div class="panel" id="starPanel"><h3>★ Syarat perlu Unggul</h3><div id="stars"></div></div>
+    <div class="panel"><h3>Butir yang perlu dikejar</h3><div id="gaps"></div></div>
+  </aside>
+  <footer>Sumber: Matriks Penilaian dan Panduan LED S1 IAPS 3.1 LAMSAMA; Naskah Akademik IAPS 3.1; PerBAN-PT 34/2025 dan lampirannya; Permendiktisaintek 39/2025. Peta butir lengkap ada pada dokumen “Peta Syarat Terakreditasi dan Unggul LAMSAMA IAPS 3.1”.</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- DATA ---------- */
+const R={C:1,B:2,BS:3}, LV={K:'Kurang',C:'Cukup',B:'Baik',BS:'Baik Sekali',E:'Belum diisi',N:'Belum ada data'};
+const LN={C:'Cukup',B:'Baik',BS:'Baik Sekali'};
+const ck=(id,txt,lvl,o)=>Object.assign({id,txt,lvl},o||{});
+const nm=(id,lab,unit,th,o)=>Object.assign({id,lab,unit,th,dir:'ge'},o||{});
+const KRIT=[
+ ['A','Tata Kelola dan Penjaminan Mutu'],['B','Pendidikan dan Pengajaran'],['C','Penelitian'],
+ ['D','Pengabdian kepada Masyarakat'],['E','Capaian dan Luaran'],['F','Analisis dan Penetapan Program Pengembangan']];
+const BUTIR=[
+ {u:1,t:1,k:'A',title:'VMTS prodi selaras dengan UPPS dan PT',checks:[
+  ck('u1a','VMTS prodi selaras dengan UPPS dan PT; penyusunan melibatkan internal atau eksternal','C'),
+  ck('u1b','Sebagian pemangku kepentingan dilibatkan; mekanisme partisipatif dan transparan','B'),
+  ck('u1c','Seluruh pemangku (internal, eksternal, DUDI) dilibatkan; VMTS realistis; mekanisme sistemik','BS')]},
+ {u:2,t:2,k:'A',title:'Tata pamong efektif; standar dengan IKU dan IKT',checks:[
+  ck('u2a','Dokumen perencanaan sampai pengendalian dan standar dengan IKU dan IKT ada','C'),
+  ck('u2b','Tupoksi terdokumentasi; IKU dan IKT jelas dan terdokumentasi','B'),
+  ck('u2c','Strategi dievaluasi dan ditindaklanjuti; IKU dan IKT terukur dan sepenuhnya mendukung sasaran strategis PT','BS')]},
+ {u:3,t:3,k:'A',title:'SPMI dengan siklus PPEPP',checks:[
+  ck('u3a','Aspek 1 dan 2 terpenuhi; siklus baru sampai penetapan dan pelaksanaan standar','C'),
+  ck('u3b','Aspek 1 sampai 3 terpenuhi','B',{m:'T'}),
+  ck('u3c','Empat aspek terpenuhi','BS',{m:'T'}),
+  ck('u3d','Lima aspek terpenuhi, tetapi benchmarking eksternal belum lengkap analisis gap dan tindak lanjutnya','B',{m:'U'}),
+  ck('u3e','Benchmarking eksternal lengkap: analisis gap, rekomendasi, dan rencana tindak lanjut','BS',{m:'U'})]},
+ {u:4,t:4,k:'A',title:'Audit mutu internal',checks:[
+  ck('u4a','Hasil audit dianalisis; instrumen AMI menunjang minimal 1 dari 3 Tridharma','C'),
+  ck('u4b','Audit konsisten; hasil dipakai nyata; instrumen AMI memadai untuk 2 dari 3 Tridharma','B'),
+  ck('u4c','Evaluasi berkala; hasil dianalisis mendalam; instrumen AMI lengkap untuk seluruh Tridharma; dampak signifikan','BS')]},
+ {u:5,t:null,k:'A',title:'Pengukuran kepuasan pemangku kepentingan',checks:[
+  ck('u5a','Instrumen sahih dan andal, dilaksanakan berkala, data terekam','C'),
+  ck('u5b','Enam aspek kepuasan diukur','B'),ck('u5c','Tujuh aspek kepuasan diukur','BS')],
+  nums:[nm('u5_p','Tingkat kepuasan (3 tahun)','%',{B:50,BS:75})]},
+ {u:6,t:5,k:'A',title:'Penerimaan mahasiswa baru',checks:[
+  ck('u6a','Strategi PMB ada; transparan; afirmatif','C'),
+  ck('u6b','Strategi sebagian besar terencana; ada evaluasi','B'),
+  ck('u6c','Strategi jelas dan terstruktur; inklusif dan adil; evaluasi dan perbaikan','BS'),
+  ck('u6d','Jumlah pendaftar tidak turun (2 tahun pada Pintu 1, 3 tahun pada Pintu 2)','BS')]},
+ {u:7,t:6,k:'A',title:'Layanan kemahasiswaan',checks:[
+  ck('u7a','Layanan penalaran-minat-bakat, kesejahteraan, karier dan wirausaha, termasuk mahasiswa berkebutuhan khusus','C'),
+  ck('u7b','Ada bukti tingkat penggunaan layanan','B'),
+  ck('u7c','Ada bukti kemudahan akses dan peningkatan kualitas berkelanjutan','BS')]},
+ {u:8,t:7,k:'B',title:'Kurikulum OBE, kebijakan AI Generatif, RPS',checks:[
+  ck('u8a','OBE 6 tahap (a sampai f); RPS ada','C'),
+  ck('u8b','OBE 7 tahap (a sampai g); kebijakan AI Generatif; RPS ditinjau berkala dan dapat diakses mahasiswa','B'),
+  ck('u8c','OBE 9 tahap (a sampai i); panduan implementasi AI Generatif; RPS konsisten dilaksanakan; sistem pengukuran kuantitatif CPL','BS')]},
+ {u:9,t:8,k:'B',title:'Pelibatan pemangku kepentingan dalam kurikulum',checks:[
+  ck('u9a','Pelibatan pemangku pada minimal satu tahap penyusunan','C'),
+  ck('u9b','Mekanisme partisipasi ada; CPL sesuai profil lulusan','B'),
+  ck('u9c','Mekanisme formal reguler; CPL sesuai KKNI atau SKKNI; peninjauan berkala (4 sampai 5 tahun)','BS')]},
+ {u:10,t:9,k:'B',title:'Proses pembelajaran OBE dan pemantauan CPL',checks:[
+  ck('u10a','Pemantauan CPL terstruktur','C'),
+  ck('u10b','Pemantauan CPL terstruktur dan valid','B'),
+  ck('u10c','Pembelajaran sesuai RPS; pemantauan CPL periodik dan valid; keterampilan lewat praktikum, kuliah lapangan, atau magang','BS')],
+  nums:[nm('u10_rps','MK semester 1 dan 2 yang RPS-nya dievaluasi','%',{C:30,B:50,BS:100},{m:'T'})]},
+ {u:11,t:null,k:'B',star:1,title:'Penilaian pembelajaran dan AI Generatif',checks:[
+  ck('u11a','Dua dari empat bentuk penilaian (ujian, tugas, proyek, unjuk kinerja)','C'),
+  ck('u11b','Tiga dari empat bentuk; pedoman AI Generatif umum','B'),
+  ck('u11c','Empat bentuk; pedoman AI Generatif rinci; umpan balik konstruktif','BS')],
+  nums:[nm('u11_mk','MK dengan bukti kesesuaian penilaian terhadap CPL','%',{C:25,B:50,BS:75})]},
+ {u:12,t:10,k:'B',star:2,title:'Integrasi penelitian dan PkM dalam pembelajaran',checks:[
+  ck('u12a','Kebijakan integrasi ada; sistem pendukung tersedia; hasil riset dan PkM terintegrasi luas','BS')],
+  nums:[nm('u12_mk','MK berbasis hasil penelitian atau PkM','%',{C:0,B:10,BS:20})]},
+ {u:13,t:null,k:'B',star:3,title:'Beban belajar di luar prodi (MBKM dan sejenisnya)',checks:[
+  ck('u13a','Kebijakan ada','C'),
+  ck('u13b','Sumber daya dan konversi tersedia; ada evaluasi','B'),
+  ck('u13c','Penilaian tersedia; sistem monitoring dan evaluasi berjalan','BS')]},
+ {u:14,t:null,k:'B',title:'Suasana akademik',checks:[ck('u14a','Mahasiswa aktif terlibat dalam kegiatan ilmiah','BS')],
+  nums:[nm('u14_i','Interval rata-rata kegiatan ilmiah terjadwal','bulan',{C:6,B:3,BS:1},{dir:'le'})]},
+ {u:15,t:11,k:'B',star:4,title:'Kebijakan sumber daya, sarpras, dana operasional',checks:[
+  ck('u15a','Kebijakan sumber daya, sarpras, dan dana ada','C'),
+  ck('u15b','Sarpras lengkap dan inklusif; kerja sama kuat','BS')],
+  nums:[nm('u15_d','Dana operasional pendidikan per mahasiswa per tahun','juta Rp',{C:5,B:11,BS:25})]},
+ {u:16,t:12,k:'B',star:5,title:'Dosen (kualifikasi dan pengembangan)',checks:[
+  ck('u16a','Ada rencana rekrutmen dan pengembangan dosen terstruktur dengan bukti pelaksanaan','C'),
+  ck('u16_prak','Ada dosen industri atau praktisi pengampu MK (dengan dokumen penugasan)','B'),
+  ck('u16_lk','Ada dosen berjabatan Lektor Kepala atau Guru Besar','BS')],
+  nums:[nm('u16_dok','DTPS Doktor sesuai kompetensi prodi','%',{T:{C:0,B:25,BS:40},U:{C:10,B:25,BS:50}}),
+        nm('u16_lek','DTPS berjabatan minimal Lektor','%',{T:{C:0,B:50,BS:70},U:{C:25,B:50,BS:70}}),
+        nm('u16_ser','Dosen bersertifikat pendidik atau profesional','%',{T:{C:0,B:65,BS:80},U:{C:50,B:65,BS:80}})]},
+ {u:17,t:null,k:'B',title:'Pelatihan dan pengembangan dosen',checks:[
+  ck('u17a','Pelatihan ada tetapi tidak terjadwal, akses terbatas','C'),
+  ck('u17b','Kesempatan luas dan berkelanjutan, termasuk konferensi internasional','B'),
+  ck('u17c','Dukungan terstruktur untuk kompetensi pedagogik, kepribadian, sosial, profesional','BS')]},
+ {u:18,t:13,k:'B',title:'Laboran atau teknisi',checks:[
+  ck('u18a','Jumlah laboran cukup; kompetensi ditetapkan PT','C'),
+  ck('u18b','Satu laboran per 2 sampai 3 laboratorium','B'),
+  ck('u18c','Laboran minimal D3 sesuai lab dan bersertifikat; satu laboran per laboratorium','BS',{r:'alam'}),
+  ck('u18d','Laboran minimal D3 sesuai lab dan bersertifikat; satu laboran per 2 sampai 3 laboratorium','BS',{r:'formal'})]},
+ {u:19,t:14,k:'B',title:'Kerja sama peningkatan mutu pembelajaran',checks:[
+  ck('u19a','Kerja sama terbatas; laporan tersedia','C'),
+  ck('u19b','Kerja sama dengan beberapa institusi (workshop, seminar bersama); laporan lengkap','B'),
+  ck('u19c','Kerja sama luas dan strategis nasional dan internasional; evaluasi dampak dan rencana perbaikan','BS')]},
+ {u:20,t:15,k:'B',title:'Laboratorium: ketersediaan, akses, K3',checks:[
+  ck('u20a','Laboratorium baik untuk standar kompetensi lulusan','C'),
+  ck('u20b','Akses mahasiswa dua arah (dalam dan luar kampus)','B'),
+  ck('u20c','Memenuhi standar kebersihan, kesehatan, keamanan, keselamatan','BS')]},
+ {u:21,t:16,k:'C',title:'Pengelolaan penelitian dan peta jalan',checks:[
+  ck('u21a','Tata kelola, sistem TIK, dan peta jalan penelitian ada','C'),
+  ck('u21b','Evaluasi kesesuaian penelitian dengan peta jalan','B'),
+  ck('u21c','Kode etik dan prosedur terdokumentasi; hasil evaluasi dipakai memperbaiki relevansi','BS')]},
+ {u:22,t:17,k:'C',star:9,title:'Kegiatan penelitian DTPS dan mahasiswa',checks:[
+  ck('u22a','Penelitian inovatif dan sesuai peta jalan','BS')],
+  nums:[nm('u22_p','DTPS sebagai ketua tim peneliti per tahun','%',{T:{C:15,B:50,BS:70},U:{C:25,B:50,BS:70}})]},
+ {u:23,t:18,k:'C',title:'Infrastruktur dan fasilitas penelitian',checks:[
+  ck('u23a','Infrastruktur dan sistem informasi penelitian ada','C'),
+  ck('u23b','Sebagian kebutuhan penelitian terpenuhi','B'),
+  ck('u23c','Seluruh kebutuhan lengkap dan mutakhir; sarana lab berteknologi tinggi','BS')]},
+ {u:24,t:19,k:'C',star:10,title:'Pendanaan penelitian',checks:[
+  ck('u24a','Dana memadai dan berkelanjutan; sumber eksternal dominan','BS')],
+  nums:[nm('u24_d','Dana penelitian rata-rata per DTPS per tahun','juta Rp',{C:5,B:10,BS:20}),
+        nm('u24_x','Dana dari luar Kementerian atau Lembaga induk','%',{BS:{T:10,U:25}.T},{thv:{T:{BS:10},U:{BS:25}}})]},
+ {u:25,t:null,k:'C',title:'Kerja sama penelitian',checks:[
+  ck('u25a','Beberapa kerja sama penelitian ada','C'),
+  ck('u25b','Kerja sama cukup relevan; laporan berkala','B'),
+  ck('u25c','Kerja sama dengan PT, lembaga riset, industri, pemerintah; laporan implementasi dan evaluasi lengkap','BS')]},
+ {u:26,t:20,k:'D',title:'Pengelolaan PkM dan peta jalan SDG',checks:[
+  ck('u26a','Pengelolaan PkM ada; mitra terbatas','C'),
+  ck('u26b','Kebijakan dan prosedur jelas','B'),
+  ck('u26c','Tata kelola dan kode etik; peta jalan sesuai fokus SDG; evaluasi kesesuaian; mitra dengan perjanjian relevan','BS')]},
+ {u:27,t:21,k:'D',title:'Pelaksanaan PkM',checks:[
+  ck('u27a','PkM terlaksana; manfaat terbatas','C'),
+  ck('u27b','Sesuai peta jalan; mayoritas berdampak positif','B'),
+  ck('u27c','Dampak teridentifikasi dan terukur; mendukung visi keilmuan','BS')]},
+ {u:28,t:22,k:'D',star:12,title:'Fasilitas dan dana PkM',checks:[
+  ck('u28a','Fasilitas dan sistem informasi memadai; pengelolaan sangat transparan','BS')],
+  nums:[nm('u28_d','Dana PkM rata-rata per DTPS per tahun','juta Rp',{C:5,B:7,BS:10}),
+        nm('u28_m','Pendanaan PkM dari mitra kerja sama','%',{BS:25})]},
+ {u:29,t:null,k:'D',title:'PkM berkelanjutan dan berdampak jangka panjang',checks:[
+  ck('u29a','Strategi kurang jelas; dampak kurang terukur','C'),
+  ck('u29b','Strategi jelas; dampak kurang terukur','B'),
+  ck('u29c','Strategi jelas; dampak jangka panjang terukur dan signifikan','BS')]},
+ {u:30,t:null,k:'E',star:15,title:'Capaian kinerja mahasiswa',checks:[
+  ck('u30a','Informasi capaian lengkap; bukti kuantitatif CPL tersedia','BS')],
+  nums:[nm('u30_tw','Lulus tepat waktu','%',{C:20,B:35,BS:50}),
+        nm('u30_pr','Pass rate (keberhasilan studi)','%',{C:40,B:60,BS:75}),
+        nm('u30_pub','Publikasi mahasiswa (internasional + nasional terakreditasi), % mahasiswa aktif','%',{C:0,B:10,BS:20},{alt:{id:'u30_pi',th:{BS:2}}}),
+        nm('u30_pi','Publikasi mahasiswa internasional saja, % mahasiswa aktif (alternatif untuk Baik Sekali)','%',{},{skip:true})]},
+ {u:31,t:null,k:'E',star:14,title:'Tracer study',checks:[
+  ck('u31a','Tracer study dilakukan tiap tahun dengan pertanyaan inti Dikti','BS')],
+  nums:[nm('u31_tr','Lulusan terlacak','%',{C:40,B:60,BS:80}),
+        nm('u31_w','Waktu tunggu mendapat pekerjaan atau lanjut studi','bulan',{C:18,B:12,BS:6},{dir:'le'})]},
+ {u:32,t:23,k:'E',title:'Publikasi ilmiah DTPS',checks:[
+  ck('u32a','DTPS menjadi penulis utama atau koresponden','BS')],
+  nums:[nm('u32_p','Luaran publikasi DTPS (jurnal bereputasi, SINTA 1–2, prosiding Scopus/WoS) terhadap jumlah DTPS','%',{C:0,B:75,BS:100})]},
+ {u:33,t:null,k:'E',title:'Implementasi hasil riset di industri atau kebijakan',checks:[
+  ck('u33a','Ada kerja sama penerapan hasil riset','C'),
+  ck('u33b','Tahap inkubasi dengan mitra','B'),
+  ck('u33c','Diimplementasikan luas atau memengaruhi kebijakan publik','BS')]},
+ {u:34,t:null,k:'E',title:'HKI (paten, hak cipta, desain industri, TTG, buku)',checks:[
+  ck('u34a','Dampak terbatas','C'),ck('u34b','Berdampak pada prodi dan masyarakat','B'),
+  ck('u34c','Inovasi berdampak besar; jenis HKI beragam','BS')],
+  nums:[nm('u34_n','Komponen HKI dalam 3 tahun','buah',{C:2,B:2,BS:3})]},
+ {u:35,t:24,k:'F',title:'Analisis capaian kinerja dan rencana pengembangan',checks:[
+  ck('u35a','Analisis kurang lengkap; rencana ada','C'),
+  ck('u35b','Analisis dan rencana cukup jelas dan realistis','B'),
+  ck('u35c','Analisis lengkap dan tajam atas IKU dan IKT turunan Renstra; rencana rinci didukung sumber daya','BS')]}
+];
+BUTIR.forEach(b=>{b.nums=b.nums||[];b.id='U'+b.u});
+/* fix u24_x thresholds */
+BUTIR.find(b=>b.u===24).nums[1].th={T:{BS:10},U:{BS:25}};
+
+/* ---------- STATE ---------- */
+const KEY='sim-biotek-lamsama-v1';
+let S={c:{},n:{},nd:{},mode:'T',minT:'B',minU:'BS',rumpun:'alam'};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- ENGINE ---------- */
+const act=(arr,mode)=>arr.filter(x=>(!x.m||x.m===mode)&&(!x.r||x.r===S.rumpun));
+const thOf=(f,mode)=>f.th.T||f.th.U?(f.th[mode]||{}):f.th;
+const filled=v=>v!==undefined&&v!==null&&v!==''&&!isNaN(+v);
+function numOK(f,mode,L){
+  const th=thOf(f,mode)[L]; if(th==null||f.skip) return true;
+  const v=S.n[f.id]; let ok=false;
+  if(filled(v)) ok=f.dir==='le'?+v<=th:+v>=th;
+  if(!ok&&f.alt){const a=S.n[f.alt.id]; if(filled(a)&&f.alt.th[L]!=null&&+a>=f.alt.th[L]) ok=true}
+  return ok;
+}
+function unmet(b,mode,L){
+  const r=[];
+  act(b.checks,mode).forEach(c=>{if(R[c.lvl]<=R[L]&&!S.c[c.id]) r.push('☐ '+c.txt)});
+  act(b.nums,mode).forEach(f=>{if(!numOK(f,mode,L)){const t=thOf(f,mode)[L];r.push((filled(S.n[f.id])?'Angka belum cukup: ':'Isi angka: ')+f.lab+' ('+(f.dir==='le'?'≤':'≥')+t+' '+f.unit+')')}});
+  return r;
+}
+function grade(b,mode){
+  if(S.nd[b.id]) return 'N';
+  const anyC=act(b.checks,mode).some(c=>S.c[c.id]);
+  const anyN=act(b.nums,mode).some(f=>filled(S.n[f.id]));
+  if(!anyC&&!anyN) return 'E';
+  for(const L of ['BS','B','C']) if(unmet(b,mode,L).length===0) return L;
+  return 'K';
+}
+const meets=(g,min)=>R[g]!==undefined&&R[g]>=R[min];
+function stars(){
+  const ge=(id,x)=>filled(S.n[id])?+S.n[id]>=x:null;
+  const gb=(u,min)=>{const g=grade(BUTIR.find(b=>b.u===u),'U');return (g==='E'||g==='N')?null:meets(g,min)};
+  const ckv=(id,u)=>{const g=grade(BUTIR.find(b=>b.u===u),'U');return (g==='E'||g==='N')?null:!!S.c[id]};
+  return [
+   {n:1,u:'U11',txt:'MK dengan bukti kesesuaian penilaian–CPL ≥75%',r:ge('u11_mk',75)},
+   {n:2,u:'U12',txt:'MK berbasis penelitian atau PkM ≥20%',r:ge('u12_mk',20)},
+   {n:3,u:'U13',txt:'Beban belajar di luar prodi: kebijakan, sumber daya, konversi, evaluasi tersedia',r:gb(13,'B')},
+   {n:4,u:'U15',txt:'Dana operasional ≥25 juta per mahasiswa per tahun',r:ge('u15_d',25)},
+   {n:5,u:'U16',txt:'DTPS Doktor ≥50%',r:ge('u16_dok',50)},
+   {n:7,u:'U16',txt:'DTPS berjabatan min. Lektor ≥70% dan ada Lektor Kepala',r:(()=>{const a=ge('u16_lek',70),b=ckv('u16_lk',16);return a===false||b===false?false:(a===null||b===null?null:true)})()},
+   {n:8,u:'U16',txt:'Ada dosen praktisi pengampu MK',r:ckv('u16_prak',16)},
+   {n:9,u:'U22',txt:'DTPS ketua tim peneliti ≥70%',r:ge('u22_p',70)},
+   {n:10,u:'U24',txt:'Dana penelitian ≥20 juta per DTPS per tahun',r:ge('u24_d',20)},
+   {n:11,u:'U24',txt:'Dana penelitian luar K/L induk ≥25%',r:ge('u24_x',25)},
+   {n:12,u:'U28',txt:'Dana PkM ≥10 juta per DTPS per tahun',r:ge('u28_d',10)},
+   {n:13,u:'U28',txt:'Dana PkM dari mitra ≥25%',r:ge('u28_m',25)},
+   {n:14,u:'U31',txt:'Waktu tunggu lulusan ≤6 bulan',r:filled(S.n.u31_w)?+S.n.u31_w<=6:null},
+   {n:15,u:'U30',txt:'Publikasi mahasiswa internasional ≥2% mahasiswa aktif',r:ge('u30_pi',2)},
+   {n:16,u:'U30',txt:'Publikasi mahasiswa (int. + nasional terakreditasi) ≥20%',r:ge('u30_pub',20)},
+   {n:17,u:'U30',txt:'Lulus tepat waktu ≥50%',r:ge('u30_tw',50)},
+   {n:18,u:'U30',txt:'Pass rate ≥75%',r:ge('u30_pr',75)}
+  ];
+}
+function evaluate(mode,minT,minU){
+  const min=mode==='T'?minT:minU;
+  const list=BUTIR.filter(b=>mode==='U'||b.t).map(b=>({b,g:grade(b,mode)}));
+  const cnt={BS:0,B:0,C:0,K:0,E:0,N:0}; list.forEach(x=>cnt[x.g]++);
+  const fail=list.filter(x=>R[x.g]!==undefined&&!meets(x.g,min)||x.g==='K');
+  const open=list.filter(x=>x.g==='E'||x.g==='N');
+  const ok=list.filter(x=>meets(x.g,min));
+  const st=mode==='U'?stars():[];
+  const sFail=st.filter(s=>s.r===false), sOpen=st.filter(s=>s.r===null);
+  let code,label;
+  const name=mode==='T'?'Terakreditasi':'Terakreditasi Unggul';
+  if(fail.length||sFail.length){code='fail';label='Belum memenuhi syarat '+name}
+  else if(open.length||sOpen.length){code='part';label='Belum dapat disimpulkan'}
+  else{code='ok';label='Indikasi memenuhi syarat '+name}
+  return {list,cnt,fail,open,ok,st,sFail,sOpen,code,label,min,mode};
+}
+
+/* ---------- RENDER ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function thHint(f,m){
+  const t=thOf(f,m||S.mode),op=f.dir==='le'?'≤':'≥';
+  return ['C','B','BS'].filter(L=>t[L]!=null).map(L=>LN[L]+' '+op+t[L]).join(' · ');
+}
+function renderCards(){
+  const box=$('kriteria'); let h='';
+  KRIT.forEach(([k,name])=>{
+    const bs=BUTIR.filter(b=>b.k===k&&(S.mode==='U'||b.t));
+    if(!bs.length) return;
+    h+=`<details class="k" ${k==='A'?'open':''} data-k="${k}"><summary><span>Kriteria ${k}. ${esc(name)}</span><span class="pill p-pt" id="ks-${k}"></span></summary>`;
+    bs.forEach(b=>{
+      h+=`<div class="card" id="card-${b.id}"><div class="ch"><span class="tag">${b.id}${b.t&&S.mode==='T'?' · T'+b.t:''}</span>${b.star?'<span class="star" title="Terkait syarat perlu ★">★</span>':''}<h4>${esc(b.title)}</h4><span class="badge" id="bd-${b.id}"></span></div>`;
+      h+=`<div class="cb"><label class="ck"><input type="checkbox" data-nd="${b.id}" ${S.nd[b.id]?'checked':''}> <span style="color:var(--mut)">Belum ada data / belum mungkin dinilai (mis. butuh data lulusan)</span></label>`;
+      b.nums.filter(x=>!x.r||x.r===S.rumpun).forEach(f=>{
+        const dm=f.m&&f.m!==S.mode;const mt=dm?` <span class="lv">hanya Pintu ${f.m==='T'?1:2}</span>`:'';
+        if(f.skip) {h+=`<div class="nf"><span>${esc(f.lab)}</span><input type="number" min="0" step="any" data-n="${f.id}" value="${filled(S.n[f.id])?S.n[f.id]:''}"><span class="th">${f.unit}</span></div>`;return}
+        h+=`<div class="nf" ${dm?'style="opacity:.55"':''}><span>${esc(f.lab)}${mt}</span><input type="number" min="0" step="any" data-n="${f.id}" value="${filled(S.n[f.id])?S.n[f.id]:''}"><span class="th">${f.unit} — ${thHint(f,dm?f.m:S.mode)}</span></div>`;
+      });
+      b.checks.filter(x=>!x.r||x.r===S.rumpun).forEach(c=>{
+        const dm=c.m&&c.m!==S.mode;
+        h+=`<label class="ck" ${dm?'style="opacity:.55"':''}><input type="checkbox" data-c="${c.id}" ${S.c[c.id]?'checked':''}><span><span class="lv">${LN[c.lvl]}</span>${dm?'<span class="lv">hanya Pintu '+(c.m==='T'?1:2)+'</span>':''}${esc(c.txt)}</span></label>`;
+      });
+      h+=`</div></div>`;
+    });
+    h+='</details>';
+  });
+  box.innerHTML=h;
+  box.querySelectorAll('input[data-c]').forEach(i=>i.onchange=()=>{S.c[i.dataset.c]=i.checked;save();refresh()});
+  box.querySelectorAll('input[data-nd]').forEach(i=>i.onchange=()=>{S.nd[i.dataset.nd]=i.checked;save();refresh()});
+  box.querySelectorAll('input[data-n]').forEach(i=>i.oninput=()=>{S.n[i.dataset.n]=i.value;save();refresh()});
+}
+const bar=cnt=>{const t=Object.values(cnt).reduce((a,b)=>a+b,0)||1;return '<div class="bar">'+['BS','B','C','K','N','E'].map(g=>cnt[g]?`<i class="c-${g}" style="width:${cnt[g]/t*100}%" title="${LV[g]}: ${cnt[g]}"></i>`:'').join('')+'</div>'};
+function refresh(){
+  const ev=evaluate(S.mode,S.minT,S.minU);
+  ev.list.forEach(({b,g})=>{const e=$('bd-'+b.id);if(e){e.className='badge c-'+g;e.textContent=LV[g]}});
+  KRIT.forEach(([k])=>{const e=$('ks-'+k);if(!e)return;const l=ev.list.filter(x=>x.b.k===k);const okc=l.filter(x=>meets(x.g,ev.min)).length;e.textContent=okc+'/'+l.length+' butir memenuhi'});
+  const n=ev.list.length;
+  $('res').className='res '+(ev.code==='ok'?'okk':ev.code);
+  $('res').innerHTML=`<small>${S.mode==='T'?'Pintu 1 · jendela data 2 tahun':'Pintu 2 · jendela data 3 tahun'} · ambang: <b>${LN[ev.min]}</b></small>
+   <div class="st">${ev.label}</div>
+   ${bar(ev.cnt)}
+   <div class="leg">${['BS','B','C','K','N','E'].map(g=>`<span style="--c:var(--x)" class="l-${g}">${LV[g]} ${ev.cnt[g]}</span>`).join('')}</div>
+   <small>${ev.ok.length} dari ${n} butir memenuhi ambang${S.mode==='U'?`; ★ terpenuhi ${ev.st.filter(s=>s.r===true).length} dari ${ev.st.length}`:''}.</small>
+   <p style="margin:8px 0 0;font-size:12px">${ev.code==='ok'?'Seluruh butir terisi dan memenuhi ambang yang Anda pilih. Tetap bergantung pada penilaian asesor.':ev.code==='part'?'Tidak ada butir yang jelas gagal, tetapi masih ada butir belum diisi atau belum ada data. Hasil belum bisa disimpulkan.':'Ada butir (atau ★) yang jelas di bawah ambang. Lihat daftar di bawah.'}</p>`;
+  const cl={BS:'#0A5E3D',B:'#4f9a77',C:'#BB8F32',K:'#b3261e',E:'#d4dbd7',N:'#9aa7a0'};
+  document.querySelectorAll('.leg span').forEach(s=>{s.style.setProperty('--c',cl[s.className.slice(2)])});
+  // scenarios
+  const rows=[['T','C','Pintu 1, ambang Cukup'],['T','B','Pintu 1, ambang Baik'],['U','B','Pintu 2, ambang Baik'],['U','BS','Pintu 2, ambang Baik Sekali']];
+  $('scen').innerHTML='<table class="sc"><tr><th>Skenario</th><th>Hasil</th></tr>'+rows.map(([m,l,t])=>{
+    const e=m==='T'?evaluate('T',l,S.minU):evaluate('U',S.minT,l);
+    const cls=e.code==='ok'?'p-ok':e.code==='fail'?'p-no':'p-pt';
+    return `<tr><td>${t}</td><td><span class="pill ${cls}">${e.code==='ok'?'Memenuhi (indikasi)':e.code==='fail'?'Belum memenuhi':'Belum tersimpulkan'}</span><br><small>${e.ok.length}/${e.list.length} butir${m==='U'?', ★ '+e.st.filter(s=>s.r===true).length+'/'+e.st.length:''}</small></td></tr>`}).join('')+'</table><p class="nd">Menunjukkan seberapa sensitif hasil terhadap asumsi ambang.</p>';
+  // profile
+  $('prof').innerHTML=KRIT.map(([k,name])=>{const l=ev.list.filter(x=>x.b.k===k);if(!l.length)return'';const c={BS:0,B:0,C:0,K:0,E:0,N:0};l.forEach(x=>c[x.g]++);return `<div class="krow"><span>${k}. ${esc(name.split(' ').slice(0,3).join(' '))}</span>${bar(c)}</div>`}).join('');
+  // stars
+  $('starPanel').style.display=S.mode==='U'?'':'none';
+  $('stars').innerHTML=ev.st.map(s=>`<div style="font-size:12px;margin:3px 0"><span class="pill ${s.r===true?'p-ok':s.r===false?'p-no':'p-pt'}">${s.r===true?'✓':s.r===false?'✗':'?'}</span> <b>★${s.n}</b> ${esc(s.txt)} <small>(${s.u})</small></div>`).join('');
+  // gaps
+  const gl=ev.list.filter(x=>!meets(x.g,ev.min)&&x.g!=='N').slice(0,40);
+  $('gaps').innerHTML=gl.length?gl.map(({b,g})=>{
+    const u=unmet(b,S.mode,ev.min);
+    return `<div class="gap"><b>${b.id}</b> ${esc(b.title)} <small>(${LV[g]})</small>${g==='E'?'<br><small>Belum diisi.</small>':'<br><small>Untuk mencapai '+LN[ev.min]+':</small><br>'+u.slice(0,4).map(esc).join('<br>')+(u.length>4?'<br>… +'+(u.length-4)+' lagi':'')}</div>`}).join(''):'<p class="nd">Tidak ada butir di bawah ambang.</p>';
+  $('modeNote').textContent=S.mode==='T'?'Pintu 1 cocok untuk prodi baru yang mengajukan akreditasi pertama (data 2 tahun terakhir).':'Pintu 2 membutuhkan data tiga tahun termasuk lulusan; sebagian besar butir capaian belum mungkin terisi pada prodi yang baru beroperasi.';
+}
+/* ---------- INIT ---------- */
+function setMode(m){S.mode=m;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));renderCards();refresh();save()}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+['minT','minU','rumpun'].forEach(id=>{const e=$(id);e.value=S[id];e.onchange=()=>{S[id]=e.value;save();if(id==='rumpun')renderCards();refresh()}});
+$('reset').onclick=()=>{if(confirm('Hapus semua isian?')){S.c={};S.n={};S.nd={};save();renderCards();refresh()}};
+setMode(S.mode);
+</script>
+</body>
+</html>
