@@ -74,7 +74,7 @@ footer{grid-column:1/-1;font-size:11.5px;color:var(--mut);border-top:1px solid v
 <body>
 <header>
   <h1>Simulasi Kecukupan Akreditasi — Prodi Bioteknologi</h1>
-  <p>Instrumen LAMSAMA IAPS 3.1 (Februari 2026), program Sarjana · FST/Prodi Bioteknologi UIN Siber Syekh Nurjati Cirebon</p>
+  <p>Instrumen LAMSAMA IAPS 3.1 (Februari 2026), program Sarjana · Prodi Bioteknologi UIN Siber Syekh Nurjati Cirebon</p>
 </header>
 <div class="wrap">
   <div class="disc"><b>Bukan penilaian resmi LAMSAMA.</b> Alat ini hanya memberi <i>indikasi kesiapan</i> untuk bahan diskusi tim mutu. Aturan resmi penggabungan nilai butir menjadi status prodi, serta tingkat minimum per butir, tidak tertulis eksplisit pada dokumen yang tersedia; karena itu ambang di bawah dibuat dapat diubah dan hasilnya ditampilkan di bawah beberapa asumsi. Isian Anda tersimpan di peramban ini saja.</div>
@@ -109,11 +109,13 @@ footer{grid-column:1/-1;font-size:11.5px;color:var(--mut);border-top:1px solid v
       <h3>Catatan metodologi dan batasan</h3>
       <ul class="meth">
         <li><b>Nilai butir</b> (Baik Sekali, Baik, Cukup, Kurang) mengikuti Matriks Penilaian S1 IAPS 3.1. Sebuah butir mendapat tingkat tertinggi yang <i>seluruh</i> syaratnya terpenuhi. Batas angka tepat (mis. 70% atau 80%) dianggap memenuhi tingkat atasnya, mengikuti Tabel 1 PerBAN-PT 34/2025.</li>
-        <li><b>Ambang minimum</b> per butir adalah asumsi yang dapat Anda ubah. Naskah Akademik hanya menyebut “syarat minimal pada butir” tanpa menamai tingkatnya.</li>
-        <li><b>★ syarat perlu Unggul</b> memakai 17 indikator Sarjana pada Tabel 1 PerBAN-PT 34/2025 (Pasal 1 ayat 2) sebagai tafsiran kerja. Daftar item resmi belum ditemukan di berkas yang ada dan perlu dikonfirmasi ke LAMSAMA.</li>
+        <li><b>Status hasil akreditasi</b> ada tiga: Tidak Terakreditasi, Terakreditasi, dan Terakreditasi Unggul (Naskah Akademik hlm. 31; Permendiktisaintek 39/2025 Pasal 74). “Terakreditasi Pertama” hanya status awal saat izin prodi terbit, bukan hasil akreditasi. “Baik” dan “Baik Sekali” adalah nilai <i>butir</i>, bukan status prodi.</li>
+        <li><b>Ambang minimum</b> per butir adalah asumsi yang dapat Anda ubah. Naskah Akademik hanya menyebut “syarat minimal pada butir” (dan untuk Unggul, setiap aspek dan butir pada tingkat yang memenuhi atau melampaui ambang minimum) tanpa menamai tingkatnya. Pada dokumen yang tersedia, LAMSAMA tidak memakai bobot angka (mis. 1/2/3) maupun rumus persentase indikator seperti LAMEMBA; penetapan berbasis ambang per butir ditambah syarat perlu untuk Unggul.</li>
+        <li><b>★ syarat perlu Unggul</b> mengikuti lampiran PerBAN-PT 34/2025 (ditetapkan 2 Desember 2025): Tabel 1 (17 indikator kuantitatif yang berlaku untuk Sarjana) dan Tabel 2a (10 kriteria pernyataan pemenuhan standar). Menurut Pasal 1 ayat 2, kriteria ini dipakai sebagai syarat perlu untuk memperoleh dan memperpanjang status <i>Terakreditasi Unggul</i> saja. Cara LAMSAMA menerapkannya belum tertulis pada dokumen yang tersedia, sehingga simulator memperlakukan seluruh item sebagai wajib; bila angka Tabel 1 dan Tabel 2a berbeda, keduanya dicek dan yang lebih ketat yang menentukan. PerBAN-PT 4/2025 sudah dicabut oleh peraturan ini (Pasal 2 ayat 2).</li>
+        <li><b>Terakreditasi (Pintu 1)</b>: peraturan di atas tidak menetapkan syarat perlu untuk status ini. Naskah Akademik hlm. 4 menyebut “persyaratan minimum untuk terakreditasi” yang bila tidak terpenuhi dapat menunda akreditasi, terutama prodi baru, tetapi isinya tidak dirinci pada dokumen yang tersedia dan tidak dimodelkan di sini.</li>
         <li><b>Angka berbeda antarsumber</b>: sertifikat pendidik (>80% di Matriks, >90% di Tabel 2a); dana penelitian (≥20 juta vs 10 sampai <20 juta); dana PkM (≥10 juta vs 3 sampai <5 juta); publikasi DTPS (≥100% vs 75 sampai <100%); HKI Baik dan Cukup sama-sama minimal 2 komponen. Simulator memakai angka Matriks.</li>
         <li>Jendela data: Pintu 1 memakai 2 tahun terakhir, Pintu 2 memakai 3 tahun. Penilaian butir kualitatif oleh asesor tetap bersifat profesional dan tidak bisa digantikan centang.</li>
-        <li>Belum dibaca untuk simulator ini: batang tubuh PerBAN-PT 34/2025, Panduan Penilaian LAMSAMA, dan penanganan data kurang dari 2 tahun pada Panduan LED Terakreditasi.</li>
+        <li>Belum tersedia untuk simulator ini: Panduan Penilaian LAMSAMA dan penanganan data kurang dari 2 tahun pada Panduan LED Terakreditasi. Instrumen syarat perlu berlaku paling lama 6 bulan setelah ditetapkan (Pasal 1 ayat 5); cek tanggal berlaku efektifnya ke LAMSAMA.</li>
       </ul>
       <div class="btns">
         <button class="btn pr" onclick="window.print()">Cetak / simpan PDF</button>
@@ -126,10 +128,10 @@ footer{grid-column:1/-1;font-size:11.5px;color:var(--mut);border-top:1px solid v
     <div class="res" id="res"></div>
     <div class="panel" style="margin-top:12px"><h3>Skenario ambang</h3><div id="scen"></div></div>
     <div class="panel"><h3>Profil per kriteria</h3><div id="prof"></div></div>
-    <div class="panel" id="starPanel"><h3>★ Syarat perlu Unggul</h3><div id="stars"></div></div>
+    <div class="panel" id="starPanel"><h3>★ Syarat perlu Unggul (PerBAN-PT 34/2025)</h3><div id="stars"></div></div>
     <div class="panel"><h3>Butir yang perlu dikejar</h3><div id="gaps"></div></div>
   </aside>
-  <footer>Sumber: Matriks Penilaian dan Panduan LED S1 IAPS 3.1 LAMSAMA; Naskah Akademik IAPS 3.1; PerBAN-PT 34/2025 dan lampirannya; Permendiktisaintek 39/2025. Peta butir lengkap ada pada dokumen “Peta Syarat Terakreditasi dan Unggul LAMSAMA IAPS 3.1”.</footer>
+  <footer>Sumber: Matriks Penilaian dan Panduan LED S1 IAPS 3.1 LAMSAMA; Naskah Akademik IAPS 3.1; PerBAN-PT 34/2025 (batang tubuh, Tabel 1 dan Tabel 2a); Permendiktisaintek 39/2025. Peta butir lengkap ada pada dokumen “Peta Syarat Terakreditasi dan Unggul LAMSAMA IAPS 3.1”.</footer>
 </div>
 
 <script>
@@ -326,11 +328,74 @@ function grade(b,mode){
   return 'K';
 }
 const meets=(g,min)=>R[g]!==undefined&&R[g]>=R[min];
+const geN=(id,x)=>filled(S.n[id])?+S.n[id]>=x:null;
+const gtN=(id,x)=>filled(S.n[id])?+S.n[id]>x:null;
+const leN=(id,x)=>filled(S.n[id])?+S.n[id]<=x:null;
+const gradeU=u=>grade(BUTIR.find(b=>b.u===u),'U');
+const ckv=(id,u)=>{const g=gradeU(u);return (g==='E'||g==='N')?null:!!S.c[id]};
+const T2A=[
+ {n:1,title:'Tata kelola dan penjaminan mutu',checks:[
+  ['t2a_1a','SPMI memenuhi 5 aspek: dokumen legal unsur pelaksana, perangkat SPMI, siklus PPEPP terlaksana, bukti efektivitas, external benchmarking'],
+  ['t2a_1b','Aspek 5 memuat laporan benchmarking, analisis gap, rekomendasi perbaikan, dan rencana tindak lanjut']]},
+ {n:2,title:'Pendidikan dan pengajaran: kurikulum',checks:[
+  ['t2a_2a','Kurikulum OBE disusun melalui 7 tahap (profil lulusan, CPL, bahan kajian, CPMK dan SKS, struktur dan peta kurikulum, desain pengalaman belajar, instrumen penilaian)'],
+  ['t2a_2b','RPS mencerminkan kesiapan implementasi, metode jelas dan relevan dengan pasar, ditinjau berkala, dapat diakses mahasiswa'],
+  ['t2a_2c','Metode penilaian efektif menjamin ketercapaian kompetensi lulusan sesuai VMTS']]},
+ {n:3,title:'Proses pembelajaran',checks:[
+  ['t2a_3a','Pembelajaran berbasis OBE, proyek, atau bentuk sejenis, dilaksanakan sesuai RPS'],
+  ['t2a_3b','Pemantauan CPL terstruktur dan memakai metode yang valid']]},
+ {n:4,title:'Beban belajar di luar prodi',checks:[
+  ['t2a_4a','UPPS menyediakan kebijakan, sumber daya, konversi kegiatan beban belajar, dan evaluasi kegiatan pemenuhan beban belajar di luar prodi']]},
+ {n:5,title:'Dosen',checks:[
+  ['t2a_5a','Ada bukti pelaksanaan rencana rekrutmen dan pengembangan dosen yang terstruktur dan berkelanjutan sesuai kebutuhan dan VMTS'],
+  ['t2a_5b','Ketersediaan dan rasio dosen akademik dan praktisi memadai dan mendukung pembelajaran']],
+  autos:'dari butir U16: Doktor ≥50%, Lektor lebih dari 70%, ada Lektor Kepala, ada praktisi, sertifikat pendidik lebih dari 90%',
+  fs:[()=>geN('u16_dok',50),()=>gtN('u16_lek',70),()=>ckv('u16_lk',16),()=>ckv('u16_prak',16),()=>gtN('u16_ser',90)]},
+ {n:6,title:'Laboratorium',checks:[
+  ['t2a_6a','Ketersediaan, aksesibilitas, dan mutu sarana laboratorium baik untuk mencapai standar kompetensi lulusan'],
+  ['t2a_6b','UPPS mengakomodasi akses laboratorium bagi mahasiswa dari dalam dan luar kampus'],
+  ['t2a_6c','Laboratorium memenuhi standar kebersihan, kesehatan, keamanan, dan keselamatan layanan']]},
+ {n:7,title:'Penelitian: pendanaan',checks:[
+  ['t2a_7a','Dana penelitian memadai dan relatif berkelanjutan dalam 3 tahun terakhir'],
+  ['t2a_7b','Dana dari pemerintah dan industri signifikan dan dominan dibanding dana internal institusi']],
+  autos:'dari butir U24: dana penelitian rata-rata ≥10 juta per DTPS per tahun (batas bawah Tabel 2a; Tabel 1 menuntut ≥20 juta)',
+  fs:[()=>geN('u24_d',10)]},
+ {n:8,title:'Pengabdian kepada masyarakat: fasilitas dan dana',checks:[
+  ['t2a_8a','Fasilitas, sistem informasi, dan pendanaan PkM memadai dan mendukung misi, visi, dan target dampak PT'],
+  ['t2a_8b','Sumber dana PkM mencukupi; pengelolaan transparan, efektif, dan efisien']],
+  autos:'dari butir U28: dana PkM rata-rata ≥3 juta per DTPS per tahun (batas bawah Tabel 2a; Tabel 1 menuntut ≥10 juta)',
+  fs:[()=>geN('u28_d',3)]},
+ {n:9,title:'Capaian dan luaran: tracer study',checks:[
+  ['t2a_9a','Tracer study terdokumentasi dan terkoordinasi di tingkat perguruan tinggi'],
+  ['t2a_9b','Tracer study reguler setiap tahun dan menunjukkan hasil tingkat prodi'],
+  ['t2a_9c','Kuesioner memuat seluruh pertanyaan inti tracer study Dikti'],
+  ['t2a_9d','Hardskill dan softskill lulusan relevan dengan pekerjaan, studi lanjut, atau usaha'],
+  ['t2a_9e','Hasil tracer study dipakai untuk evaluasi dan pengembangan UPPS dan prodi']],
+  autos:'dari butir U31: lulusan terlacak lebih dari 80%, waktu tunggu ≤6 bulan',
+  fs:[()=>gtN('u31_tr',80),()=>leN('u31_w',6)]},
+ {n:10,title:'Capaian dan luaran: publikasi ilmiah',checks:[
+  ['t2a_10a','Publikasi DTPS dan atau bersama mahasiswa bermutu, relevan, bermanfaat bagi misi dan visi, dan ber-impact factor'],
+  ['t2a_10b','Kualitas dan kuantitas publikasi berkontribusi pada pengembangan ilmu bidang prodi'],
+  ['t2a_10c','Ada DTPS sebagai penulis utama atau korespondensi']],
+  autos:'dari butir U32: luaran publikasi DTPS (Q1–Q4, SINTA 1–2, prosiding Scopus/WoS) ≥75% dari jumlah DTPS (Tabel 2a menyebut rentang 75% sampai di bawah 100%)',
+  fs:[()=>geN('u32_p',75)]}
+];
+function t2aEval(){
+  return T2A.map(it=>{
+    const man=it.checks.map(c=>!!S.c[c[0]]);
+    const au=(it.fs||[]).map(f=>f());
+    let r;
+    if(au.some(x=>x===false)) r=false;
+    else if(man.some(x=>x)&&!man.every(x=>x)) r=false;
+    else if(!man.some(x=>x)) r=null;
+    else if(au.some(x=>x===null)) r=null;
+    else r=true;
+    return {n:'2a-'+it.n,u:'Tabel 2a no. '+it.n,txt:it.title,r,g:'T2a'};
+  });
+}
 function stars(){
-  const ge=(id,x)=>filled(S.n[id])?+S.n[id]>=x:null;
-  const gb=(u,min)=>{const g=grade(BUTIR.find(b=>b.u===u),'U');return (g==='E'||g==='N')?null:meets(g,min)};
-  const ckv=(id,u)=>{const g=grade(BUTIR.find(b=>b.u===u),'U');return (g==='E'||g==='N')?null:!!S.c[id]};
-  return [
+  const ge=geN, gb=(u,min)=>{const g=gradeU(u);return (g==='E'||g==='N')?null:meets(g,min)};
+  const t1=[
    {n:1,u:'U11',txt:'MK dengan bukti kesesuaian penilaian–CPL ≥75%',r:ge('u11_mk',75)},
    {n:2,u:'U12',txt:'MK berbasis penelitian atau PkM ≥20%',r:ge('u12_mk',20)},
    {n:3,u:'U13',txt:'Beban belajar di luar prodi: kebijakan, sumber daya, konversi, evaluasi tersedia',r:gb(13,'B')},
@@ -343,12 +408,13 @@ function stars(){
    {n:11,u:'U24',txt:'Dana penelitian luar K/L induk ≥25%',r:ge('u24_x',25)},
    {n:12,u:'U28',txt:'Dana PkM ≥10 juta per DTPS per tahun',r:ge('u28_d',10)},
    {n:13,u:'U28',txt:'Dana PkM dari mitra ≥25%',r:ge('u28_m',25)},
-   {n:14,u:'U31',txt:'Waktu tunggu lulusan ≤6 bulan',r:filled(S.n.u31_w)?+S.n.u31_w<=6:null},
+   {n:14,u:'U31',txt:'Waktu tunggu lulusan ≤6 bulan',r:leN('u31_w',6)},
    {n:15,u:'U30',txt:'Publikasi mahasiswa internasional ≥2% mahasiswa aktif',r:ge('u30_pi',2)},
    {n:16,u:'U30',txt:'Publikasi mahasiswa (int. + nasional terakreditasi) ≥20%',r:ge('u30_pub',20)},
    {n:17,u:'U30',txt:'Lulus tepat waktu ≥50%',r:ge('u30_tw',50)},
    {n:18,u:'U30',txt:'Pass rate ≥75%',r:ge('u30_pr',75)}
-  ];
+  ].map(x=>Object.assign(x,{g:'T1'}));
+  return t1.concat(t2aEval());
 }
 function evaluate(mode,minT,minU){
   const min=mode==='T'?minT:minU;
@@ -396,6 +462,16 @@ function renderCards(){
     });
     h+='</details>';
   });
+  if(S.mode==='U'){
+    h+=`<details class="k" data-k="T2A"><summary><span>★ Syarat perlu Unggul, Tabel 2a PerBAN-PT 34/2025: pernyataan pemenuhan standar</span><span class="pill p-pt" id="ks-T2A"></span></summary>`;
+    T2A.forEach(it=>{
+      h+=`<div class="card"><div class="ch"><span class="tag">Tabel 2a · ${it.n}</span><span class="star">★</span><h4>${esc(it.title)}</h4><span class="badge" id="bd-t2a-${it.n}"></span></div><div class="cb">`;
+      it.checks.forEach(c=>{h+=`<label class="ck"><input type="checkbox" data-c="${c[0]}" ${S.c[c[0]]?'checked':''}><span>${esc(c[1])}</span></label>`});
+      if(it.autos) h+=`<p class="nd" style="margin:2px 0 0">Dicek otomatis ${esc(it.autos)}.</p>`;
+      h+='</div></div>';
+    });
+    h+='</details>';
+  }
   box.innerHTML=h;
   box.querySelectorAll('input[data-c]').forEach(i=>i.onchange=()=>{S.c[i.dataset.c]=i.checked;save();refresh()});
   box.querySelectorAll('input[data-nd]').forEach(i=>i.onchange=()=>{S.nd[i.dataset.nd]=i.checked;save();refresh()});
@@ -406,6 +482,11 @@ function refresh(){
   const ev=evaluate(S.mode,S.minT,S.minU);
   ev.list.forEach(({b,g})=>{const e=$('bd-'+b.id);if(e){e.className='badge c-'+g;e.textContent=LV[g]}});
   KRIT.forEach(([k])=>{const e=$('ks-'+k);if(!e)return;const l=ev.list.filter(x=>x.b.k===k);const okc=l.filter(x=>meets(x.g,ev.min)).length;e.textContent=okc+'/'+l.length+' butir memenuhi'});
+  if(S.mode==='U'){
+    const t2=ev.st.filter(x=>x.g==='T2a');
+    t2.forEach(x=>{const e=$('bd-t2a-'+x.n.slice(3));if(e){e.className='badge c-'+(x.r===true?'BS':x.r===false?'K':'E');e.textContent=x.r===true?'Terpenuhi':x.r===false?'Belum terpenuhi':'Belum diisi'}});
+    const k=$('ks-T2A');if(k)k.textContent=t2.filter(x=>x.r===true).length+'/'+t2.length+' terpenuhi';
+  }
   const n=ev.list.length;
   $('res').className='res '+(ev.code==='ok'?'okk':ev.code);
   $('res').innerHTML=`<small>${S.mode==='T'?'Pintu 1 · jendela data 2 tahun':'Pintu 2 · jendela data 3 tahun'} · ambang: <b>${LN[ev.min]}</b></small>
@@ -426,7 +507,8 @@ function refresh(){
   $('prof').innerHTML=KRIT.map(([k,name])=>{const l=ev.list.filter(x=>x.b.k===k);if(!l.length)return'';const c={BS:0,B:0,C:0,K:0,E:0,N:0};l.forEach(x=>c[x.g]++);return `<div class="krow"><span>${k}. ${esc(name.split(' ').slice(0,3).join(' '))}</span>${bar(c)}</div>`}).join('');
   // stars
   $('starPanel').style.display=S.mode==='U'?'':'none';
-  $('stars').innerHTML=ev.st.map(s=>`<div style="font-size:12px;margin:3px 0"><span class="pill ${s.r===true?'p-ok':s.r===false?'p-no':'p-pt'}">${s.r===true?'✓':s.r===false?'✗':'?'}</span> <b>★${s.n}</b> ${esc(s.txt)} <small>(${s.u})</small></div>`).join('');
+  const row=x=>`<div style="font-size:12px;margin:3px 0"><span class="pill ${x.r===true?'p-ok':x.r===false?'p-no':'p-pt'}">${x.r===true?'✓':x.r===false?'✗':'?'}</span> <b>${x.g==='T1'?'T1 ★'+x.n:'T'+x.n}</b> ${esc(x.txt)} <small>(${x.u})</small></div>`;
+  $('stars').innerHTML='<p class="nd" style="margin:0 0 4px"><b>Tabel 1</b> (17 indikator kuantitatif)</p>'+ev.st.filter(x=>x.g==='T1').map(row).join('')+'<p class="nd" style="margin:8px 0 4px"><b>Tabel 2a</b> (10 kriteria pernyataan standar)</p>'+ev.st.filter(x=>x.g==='T2a').map(row).join('');
   // gaps
   const gl=ev.list.filter(x=>!meets(x.g,ev.min)&&x.g!=='N').slice(0,40);
   $('gaps').innerHTML=gl.length?gl.map(({b,g})=>{
